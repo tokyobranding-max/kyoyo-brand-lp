@@ -57,6 +57,11 @@
   function dayNum() { return Math.floor((Date.now() + 9 * 3600e3) / 864e5); }
   function pick(i) { var p = POOL[i]; return p && p.length ? (dayNum() + i * 2) % p.length : 0; }
   var T = ["はじめに『共通言語の美学』", "序章『意味の美学』", "第1章『約束の美学』", "第2章『意味ある高さの美学』", "第3章『風土と歴史の美学』", "第4章 フランス『暮らしの美学』", "第5章 ドイツ『合理美』", "第6章 日本『余白と引き算の美学』", "特別編 富山『先用後利の美学』", "第7章 イタリア『情熱と職人の美学』", "第8章 イギリス『伝統と反骨の美学』", "第9章 アメリカ『挑戦と自己表現の美学』", "第10章 北欧『幸福と民主的デザインの美学』", "第11章 スイス『精密と信頼の美学』", "第12章 韓国『変化と共感の美学』", "第13章 中国『速度と実装の美学』", "第14章 インド『多様性と適応の美学』", "第15章 スペイン『色彩と生活文化の美学』", "第16章『空間と組織の美学』", "第17章『パーソナルブランドの美学』", "第18章『なぜの美学』", "終章『選ぶ美学』", "おわりに『持続の美学』"];
+  var N1 = Q.length;
+  var EU = [["小さな国のブランドは、何でもやるのではなく、土地が与えてくれたものを一つ選び、長く磨き、続けることで世界に届いている。", "はじめに 小さな国『選んで磨く美学』"], ["小さな国の美学は、海や街道が運んできたものと、土地が育てたものを掛け合わせ、産地の名前を約束として守ることから生まれている。", "第1章 ヨーロッパの地図『交易と土地の美学』"], ["オランダの美学は、見栄を張らず、飾りを足さず、みんなが毎日使う物をこそ、丈夫で使いやすく、少し楽しくすることである。", "第2章 オランダ『実用と遊び心の美学』"], ["ベルギーの美学は、目が届く大きさを守って技を極め、型を知ったうえで、それを破ることである。", "第3章 ベルギー『手仕事と前衛の美学』"], ["アイルランドの美学は、物に物語をのせ、人が集まる場所ごと届けること。そして、その物語を本当のことで支えることである。", "第4章 アイルランド『物語とパブの美学』"], ["ポルトガルの美学は、飾らず、昔のやり方を手放さず、過ぎ去ったものを思う心を、暮らしの物に込めることである。", "第5章 ポルトガル『素朴と郷愁の美学』"], ["ギリシャの美学は、つり合いを基準に、多すぎず少なすぎないところを見つけ、たどり着いた形を変えずに受け継ぐことである。", "第6章 ギリシャ『古典と海の美学』"], ["オーストリアの美学は、かつての都の格式を省かずに残し、時間と居場所そのものを、誰もが味わえるようにすることである。", "第7章 オーストリア『宮廷とカフェの美学』"], ["チェコの美学は、国の形が何度変わっても、手の技と「元であること」だけは手放さないことである。", "第8章 チェコ『ガラスと職人の美学』"], ["ハンガリーの美学は、言葉がなくても伝わる美しさと仕組みを磨き、その技を、技を持つ人たち自身の手で守ることである。", "第9章 ハンガリー『磁器と発明の美学』"], ["ポーランドの美学は、失われたものを自分たちの手で取り戻し、受け継ぐ意志によって、それを本物にすることである。", "第10章 ポーランド『手描きと再生の美学』"], ["クロアチアの美学は、自分が何者かを示す印を大切にし、すでに持っている宝を見つけ直して、誇りをもって名乗ることである。", "第11章 クロアチア『海と誇りの美学』"], ["デンマークの美学は、毎日の時間をていねいに整え、技も、名前も、もうけも独り占めせず、みんなの心地よさのために使うことである。", "第12章 デンマーク『心地よさの美学』"], ["スウェーデンの美学は、多すぎず少なすぎないところを探し、使う人の体と暮らしをまっすぐ考え、一つのことをやり続けることである。", "第13章 スウェーデン『ほどよさの美学』"], ["フィンランドの美学は、静けさの中でいらないものをそぎ落とし、長く使える形を見つけたら、それを変えずにつくり続けることである。", "第14章 フィンランド『森と静けさの美学』"], ["ノルウェーの美学は、きびしい自然を避けずに備えを整え、自分自身の切実な困りごとから、長く使える道具をつくることである。", "第15章 ノルウェー『自然と備えの美学』"], ["アイスランドの美学は、誰にも頼れない島で、あるものを使い切り、ここにしかないものを、自分たちの言葉で語り続けることである。", "第16章 アイスランド『島と自立の美学』"], ["小さな国のブランドは、外から来たものをつくり直し、一つを選び、変えずに続け、名前をみんなで守り、物語を本当のことで支えることでできている。", "第17章 15の国を比べる『小さな国の戦い方』"], ["日本の産地に足りないのは、技でも歴史でもなく、外の人に向けて語り、名前をみんなで守ろうとする意志である。", "第18章 日本と比べる『似ている国、違う国の美学』"], ["ブランドは、土地が与えてくれたものに気づき、一つを選び、名前に責任を持ち、始まりの話を本当のことで語り、それを10年続けることから始まる。", "第19章 実践『自分の仕事に取り入れる美学』"], ["小さなものが、選んだ一つのことを長く続けるから、世界は違うものが違うままに残る、豊かな場所であり続ける。", "おわりに 小さなもの『続ける美学』"]];
+  EU.forEach(function (x) { Q.push([x[0], x[1], null]); POOL.push([[x[0], null]]); T.push(x[1]); });
+  var photoCache = {};
+  function loadPhoto(i) { if (i < N1) return Promise.resolve(null); if (photoCache[i]) return Promise.resolve(photoCache[i]); return new Promise(function (res) { var im = new Image(); im.onload = function () { photoCache[i] = im; res(im); }; im.onerror = function () { res(null); }; im.src = (window.KYB_BASE || '') + 'assets/words/e' + String(i - N1 + 1).padStart(2, '0') + '.jpg'; }); }
   function at(i, k) { var p = POOL[i], t = T[i] || Q[i][1]; if (!p || !p[k]) return [Q[i][0], t, Q[i][2]]; return [p[k][0], t, p[k][1]]; }
   function draw(i, opts) {
     opts = opts || {}; var withCover = opts.cover !== false;
@@ -72,26 +77,28 @@
     }
     g.fillStyle = '#111'; g.textBaseline = 'top';
     lines.forEach(function (ln, k) { g.fillText(ln, PAD, top + k * size * 1.42); });
-    var lbl = q[1] + '　' + q[2] + 'P', lmax = (withCover ? 740 : W) - PAD - (withCover ? 0 : PAD), ls = 42;
+    var lbl = q[1] + (q[2] ? '　' + q[2] + 'P' : ''), lmax = (withCover ? 740 : W) - PAD - (withCover ? 0 : PAD), ls = 42;
     for (; ls > 26; ls -= 2) { g.font = '400 ' + ls + 'px "Noto Sans JP", "Hiragino Sans", sans-serif'; if (g.measureText(lbl).width <= lmax) break; }
     g.fillText(lbl, PAD, 940);
     g.font = '400 42px "Noto Sans JP", "Hiragino Sans", sans-serif';
-    g.fillText('教養としてのブランド', PAD, 1004);
-    if (withCover) drawCover(g, 760, 790, 252, 357);
+    g.fillText(i >= N1 ? '教養としてのブランド ヨーロッパ編' : '教養としてのブランド', PAD, 1004);
+    if (withCover && i < N1) drawCover(g, 760, 790, 252, 357);
+    if (withCover && i >= N1 && photoCache[i]) { var im = photoCache[i], s0 = Math.min(im.width / 252, im.height / 357); g.save(); g.shadowColor = 'rgba(0,0,0,0.28)'; g.shadowBlur = 24; g.shadowOffsetY = 8; g.fillStyle = '#1c1b19'; g.fillRect(760, 790, 252, 357); g.restore(); g.drawImage(im, (im.width - 252 * s0) / 2, (im.height - 357 * s0) / 2, 252 * s0, 357 * s0, 760, 790, 252, 357); }
     return c;
   }
   window.KYBQuote = {
     setCover: function (u) { coverUrl = u; coverImg = null; },
     count: Q.length,
+    n1: N1,
     data: function (i, k) { return at(i, k != null ? k : pick(i)); },
     base: function (i) { return Q[i]; },
     variant: function (i) { return pick(i); },
     variants: function (i) { return (POOL[i] || []).length || 1; },
     canvas: function (i, opts) {
       var f = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 60px "Noto Sans JP"'), document.fonts.load('400 40px "Noto Sans JP"')]).catch(function () {}) : Promise.resolve();
-      return f.then(loadCover).then(function () { return draw(i, opts); });
+      return f.then(loadCover).then(function () { return loadPhoto(i); }).then(function () { return draw(i, opts); });
     },
     blob: function (i) { return this.canvas(i).then(function (c) { return new Promise(function (r) { c.toBlob(r, 'image/png'); }); }); },
-    filename: function (i) { var k = pick(i); return '教養としてのブランド_' + String(i + 1).padStart(2, '0') + (k ? '-' + (k + 1) : '') + '.png'; }
+    filename: function (i) { var k = pick(i); if (i >= N1) return '教養としてのブランド_ヨーロッパ編_' + String(i - N1 + 1).padStart(2, '0') + '.png'; return '教養としてのブランド_' + String(i + 1).padStart(2, '0') + (k ? '-' + (k + 1) : '') + '.png'; }
   };
 })();

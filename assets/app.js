@@ -2,6 +2,7 @@
   'use strict';
   var BASE = 'https://note.com/chikaike/n/';
   var MAG = 'https://note.com/chikaike/m/m676d481d8327';
+  var MAG_EU = 'https://note.com/chikaike/m/mb47d27c56962';
   var W = [
     ['01', 'ブランドとは、世界の美学を読む共通言語であり、毎日の選び方を変える教養である', 'はじめに『共通言語の美学』', 'n9544b664659c', []],
     ['02', 'ブランドの正体は物ではなく、その奥にある美学。人は物を通してその意味を買っている', '序章『意味の美学』', 'n32b280120c07', ['price']],
@@ -25,20 +26,47 @@
     ['20', '人もまた美学で選ばれる。肩書きではなく、原体験から生まれた「なぜ」を言葉にすること', '第17章『パーソナルブランドの美学』', 'nd5367a0f3cbb', ['work']],
     ['21', '機能はすぐにコピーされる。AI時代に最後に残るのは、物語・原体験・美学というコピーできない「なぜ」', '第18章『なぜの美学』', 'n365a9d1bb481', ['work']],
     ['22', '自分の美学で選ぶとは、使う年月で物を見直し、自分自身が人生のブランド責任者になること', '終章『選ぶ美学』', 'n440d85620507', ['price', 'long']],
-    ['23', '一人ひとりが美学で選ぶことが、長く使われる物とつくり手を守り、持続的な社会をつくる', 'おわりに『持続の美学』', 'n68f338978d0e', []]
+    ['23', '一人ひとりが美学で選ぶことが、長く使われる物とつくり手を守り、持続的な社会をつくる', 'おわりに『持続の美学』', 'n68f338978d0e', []],
+    ["E01", "小さな国のブランドは、何でもやるのではなく、土地が与えてくれたものを一つ選び、長く磨き、続けることで世界に届いている", "ヨーロッパ編 はじめに 小さな国『選んで磨く美学』", "n184d4bf0f7b4", [], 'eu', 0],
+    ["E02", "小さな国の美学は、海や街道が運んできたものと、土地が育てたものを掛け合わせ、産地の名前を約束として守ることから生まれている", "ヨーロッパ編 第1章 ヨーロッパの地図『交易と土地の美学』", "ned363ff5edd8", ["season"], 'eu', 1],
+    ["E03", "オランダの美学は、見栄を張らず、飾りを足さず、みんなが毎日使う物をこそ、丈夫で使いやすく、少し楽しくすることである", "ヨーロッパ編 第2章 オランダ『実用と遊び心の美学』", "n1a1b65020fb0", ["long", "price"], 'eu', 2],
+    ["E04", "ベルギーの美学は、目が届く大きさを守って技を極め、型を知ったうえで、それを破ることである", "ヨーロッパ編 第3章 ベルギー『手仕事と前衛の美学』", "na28c6aa9e04e", ["work"], 'eu', 3],
+    ["E05", "アイルランドの美学は、物に物語をのせ、人が集まる場所ごと届けること。そして、その物語を本当のことで支えることである", "ヨーロッパ編 第4章 アイルランド『物語とパブの美学』", "n0f18bd5f4a74", ["table"], 'eu', 4],
+    ["E06", "ポルトガルの美学は、飾らず、昔のやり方を手放さず、過ぎ去ったものを思う心を、暮らしの物に込めることである", "ヨーロッパ編 第5章 ポルトガル『素朴と郷愁の美学』", "n728499fa7ad2", ["long", "season"], 'eu', 5],
+    ["E07", "ギリシャの美学は、つり合いを基準に、多すぎず少なすぎないところを見つけ、たどり着いた形を変えずに受け継ぐことである", "ヨーロッパ編 第6章 ギリシャ『古典と海の美学』", "n50441aacf640", ["long"], 'eu', 6],
+    ["E08", "オーストリアの美学は、かつての都の格式を省かずに残し、時間と居場所そのものを、誰もが味わえるようにすることである", "ヨーロッパ編 第7章 オーストリア『宮廷とカフェの美学』", "nc6044aaf574d", ["table"], 'eu', 7],
+    ["E09", "チェコの美学は、国の形が何度変わっても、手の技と「元であること」だけは手放さないことである", "ヨーロッパ編 第8章 チェコ『ガラスと職人の美学』", "n5ea617c6b536", ["long"], 'eu', 8],
+    ["E10", "ハンガリーの美学は、言葉がなくても伝わる美しさと仕組みを磨き、その技を、技を持つ人たち自身の手で守ることである", "ヨーロッパ編 第9章 ハンガリー『磁器と発明の美学』", "n18b6dca053b8", ["work"], 'eu', 9],
+    ["E11", "ポーランドの美学は、失われたものを自分たちの手で取り戻し、受け継ぐ意志によって、それを本物にすることである", "ヨーロッパ編 第10章 ポーランド『手描きと再生の美学』", "n6e1d4247ed64", ["change", "long"], 'eu', 10],
+    ["E12", "クロアチアの美学は、自分が何者かを示す印を大切にし、すでに持っている宝を見つけ直して、誇りをもって名乗ることである", "ヨーロッパ編 第11章 クロアチア『海と誇りの美学』", "n33a862844d18", ["change"], 'eu', 11],
+    ["E13", "デンマークの美学は、毎日の時間をていねいに整え、技も、名前も、もうけも独り占めせず、みんなの心地よさのために使うことである", "ヨーロッパ編 第12章 デンマーク『心地よさの美学』", "nb9598838648b", ["table", "season"], 'eu', 12],
+    ["E14", "スウェーデンの美学は、多すぎず少なすぎないところを探し、使う人の体と暮らしをまっすぐ考え、一つのことをやり続けることである", "ヨーロッパ編 第13章 スウェーデン『ほどよさの美学』", "n693d9300c2a1", ["price", "long"], 'eu', 13],
+    ["E15", "フィンランドの美学は、静けさの中でいらないものをそぎ落とし、長く使える形を見つけたら、それを変えずにつくり続けることである", "ヨーロッパ編 第14章 フィンランド『森と静けさの美学』", "n1bb324f11280", ["long", "season"], 'eu', 14],
+    ["E16", "ノルウェーの美学は、きびしい自然を避けずに備えを整え、自分自身の切実な困りごとから、長く使える道具をつくることである", "ヨーロッパ編 第15章 ノルウェー『自然と備えの美学』", "nfbb1e37cb09a", ["season"], 'eu', 15],
+    ["E17", "アイスランドの美学は、誰にも頼れない島で、あるものを使い切り、ここにしかないものを、自分たちの言葉で語り続けることである", "ヨーロッパ編 第16章 アイスランド『島と自立の美学』", "n10627d4c9593", ["work"], 'eu', 16],
+    ["E18", "小さな国のブランドは、外から来たものをつくり直し、一つを選び、変えずに続け、名前をみんなで守り、物語を本当のことで支えることでできている", "ヨーロッパ編 第17章 15の国を比べる『小さな国の戦い方』", "n010082561304", ["work"], 'eu', 17],
+    ["E19", "日本の産地に足りないのは、技でも歴史でもなく、外の人に向けて語り、名前をみんなで守ろうとする意志である", "ヨーロッパ編 第18章 日本と比べる『似ている国、違う国の美学』", "n6a3431c65e49", ["work", "change"], 'eu', 18],
+    ["E20", "ブランドは、土地が与えてくれたものに気づき、一つを選び、名前に責任を持ち、始まりの話を本当のことで語り、それを10年続けることから始まる", "ヨーロッパ編 第19章 実践『自分の仕事に取り入れる美学』", "n4316d18d6d75", ["work", "change"], 'eu', 19],
+    ["E21", "小さなものが、選んだ一つのことを長く続けるから、世界は違うものが違うままに残る、豊かな場所であり続ける", "ヨーロッパ編 おわりに 小さなもの『続ける美学』", "na4c6154ffe79", [], 'eu', 20]
   ];
   var S = [['all', 'すべて'], ['price', '値段を考える日に'], ['long', '長く使うものを選ぶ日に'], ['table', '食卓を囲む日に'], ['season', '季節を感じる日に'], ['work', '仕事で迷った日に'], ['change', '変わりたい日に']];
-  var CR = [['Fred Cherrygarden', 'CC BY-SA 4.0', '神保町のすずらん通り'], ['lumoplank', 'CC0', '忍野八海'], ['ccfarmer', 'CC BY 3.0', '京都の町家'], ['Nassauer27', 'CC0', 'かつての靴職人の工房'], ['Raita Futo', 'CC BY 2.0', '日本の杉の森'], ['Myrabella', 'CC BY-SA 3.0', 'ヴェルサイユ宮殿の鏡の間'], ['Ladiszlai', 'CC BY-SA 4.0', 'デッサウのバウハウス校舎'], ["Stephane D'Alu", 'CC BY-SA 3.0', '龍安寺の石庭'], ['Isoyan', 'CC BY-SA 3.0', '高岡の金屋町'], ['Petar Milošević', 'CC BY-SA 4.0', 'フィレンツェの大聖堂'], ['Sjenghai', 'CC BY-SA 4.0', 'ロンドンのサヴィル・ロウ'], ['Mike McBey', 'CC BY 2.0', 'ヨセミテのエル・キャピタン'], ['Julian Herzog', 'CC BY 4.0', 'ストックホルムの旧市街'], ['JoachimKohler-HB', 'CC BY-SA 4.0', 'スイスの町シュヴィーツ'], ['Basile Morin', 'CC BY-SA 4.0', 'ソウルの北村'], ['Charlie fong', 'CC BY-SA 4.0', '深センの街'], ['Eskay001', 'CC BY-SA 4.0', 'マヘシュワルの手織り職人'], ['DimiTalen', 'CC0', 'グエル公園のモザイク'], ['C messier', 'CC BY-SA 4.0', 'ミラノのガッレリア'], ['Mizunoumi', 'CC BY-SA 3.0', '葉山の海岸'], ['EverJean', 'CC BY 2.0', '京都の刃物店の包丁'], ['Tom Maisey', 'CC BY 2.0', '雨の京都の通り'], ['Izu navi', 'CC BY 2.0', '石部の棚田']];
+  var CR = [['Fred Cherrygarden', 'CC BY-SA 4.0', '神保町のすずらん通り'], ['lumoplank', 'CC0', '忍野八海'], ['ccfarmer', 'CC BY 3.0', '京都の町家'], ['Nassauer27', 'CC0', 'かつての靴職人の工房'], ['Raita Futo', 'CC BY 2.0', '日本の杉の森'], ['Myrabella', 'CC BY-SA 3.0', 'ヴェルサイユ宮殿の鏡の間'], ['Ladiszlai', 'CC BY-SA 4.0', 'デッサウのバウハウス校舎'], ["Stephane D'Alu", 'CC BY-SA 3.0', '龍安寺の石庭'], ['Isoyan', 'CC BY-SA 3.0', '高岡の金屋町'], ['Petar Milošević', 'CC BY-SA 4.0', 'フィレンツェの大聖堂'], ['Sjenghai', 'CC BY-SA 4.0', 'ロンドンのサヴィル・ロウ'], ['Mike McBey', 'CC BY 2.0', 'ヨセミテのエル・キャピタン'], ['Julian Herzog', 'CC BY 4.0', 'ストックホルムの旧市街'], ['JoachimKohler-HB', 'CC BY-SA 4.0', 'スイスの町シュヴィーツ'], ['Basile Morin', 'CC BY-SA 4.0', 'ソウルの北村'], ['Charlie fong', 'CC BY-SA 4.0', '深センの街'], ['Eskay001', 'CC BY-SA 4.0', 'マヘシュワルの手織り職人'], ['DimiTalen', 'CC0', 'グエル公園のモザイク'], ['C messier', 'CC BY-SA 4.0', 'ミラノのガッレリア'], ['Mizunoumi', 'CC BY-SA 3.0', '葉山の海岸'], ['EverJean', 'CC BY 2.0', '京都の刃物店の包丁'], ['Tom Maisey', 'CC BY 2.0', '雨の京都の通り'], ['Izu navi', 'CC BY 2.0', '石部の棚田'], ["Krzysztof Golik", "CC BY-SA 4.0", "ポルトの礼拝堂の青と白のタイル"], ["Alexrk2", "CC BY-SA 3.0", "ヨーロッパの地図"], ["Tarod", "CC BY-SA 3.0 NL", "キンデルダイクの風車群"], ["iMahesh", "CC BY-SA 4.0", "ブリュッセルのグラン・プラス"], ["JoachimKohler-HB", "CC BY-SA 4.0", "イニシュモア島の石垣"], ["Sonse", "CC BY 2.0", "リスボンのアルファマ地区"], ["Jebulon", "CC0", "アテネのアクロポリス"], ["Jebulon", "CC0", "ウィーンの王宮ホーフブルク"], ["Semipepino", "CC BY-SA 4.0", "イゼラ山地の集落"], ["Godot13", "CC BY-SA 4.0", "ブダペストの国会議事堂"], ["Igor123121", "CC BY 4.0", "ワルシャワ旧市街の市場広場"], ["dronepicr", "CC BY 2.0", "ドゥブロヴニク旧市街"], ["Jakub Hałun", "CC BY-SA 4.0", "コペンハーゲンのニューハウン"], ["northofsweden", "CC BY 2.0", "スウェーデンの夏の小屋"], ["Ximonic (Simo Räsänen)", "CC BY-SA 4.0", "フィンランドの湖畔のサウナ小屋"], ["Ximonic (Simo Räsänen)", "CC BY-SA 3.0", "ガイランゲルフィヨルド"], ["Patrick Nouhailler", "CC BY-SA 3.0", "アイスランドの溶岩と苔の大地"], ["Vincent van Zeijst", "CC BY-SA 4.0", "ナイフェルダールの市場"], ["Gryffindor", "CC BY-SA 4.0", "常滑の登り窯"], ["Jorge Royan", "CC BY-SA 3.0", "木工の作業台"], ["Sharon Hahn Darlin", "CC BY 2.0", "リスボンのパン屋"]];
 
   var $ = function (id) { return document.getElementById(id); };
   var load = function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   var save = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-  var state = { scene: 'all', pins: load('kyb_pins', {}), read: load('kyb_read', {}), notes: load('kyb_notes', {}), shift: 0 };
+  var state = { vol: load('kyb_vol', '1'), today: -1, scene: 'all', pins: load('kyb_pins', {}), read: load('kyb_read', {}), notes: load('kyb_notes', {}), shift: 0 };
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   var PIN_OFF = 'min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #8A7A63; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer;';
   var PIN_ON = 'min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #6B4F2A; background: #E2C796; color: #161514; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;';
-  var url = function (w, m) { return BASE + w[3] + '?utm_source=lp&utm_medium=' + m; };
+  var N1 = 23;
+  var isEu = function (w) { return w[5] === 'eu'; };
+  var pubAt = function (w) { return isEu(w) ? Date.UTC(2026, 10, 23, 22, 0) + w[6] * 864e5 : 0; };
+  var isPub = function (w) { return Date.now() >= pubAt(w); };
+  var pubLabel = function (w) { var d = new Date(pubAt(w) + 9 * 3600e3); return (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日公開'; };
+  var url = function (w, m) { if (!isPub(w)) return MAG_EU + '?utm_source=lp&utm_medium=' + m; return BASE + w[3] + '?utm_source=lp&utm_medium=' + m; };
+  var linkText = function (w) { return isPub(w) ? w[2] + ' を読む' : w[2] + '（' + pubLabel(w) + '）'; };
   var el = function (tag, attrs, text) { var n = document.createElement(tag); for (var k in attrs) { if (k === 'style') n.style.cssText = attrs[k]; else n.setAttribute(k, attrs[k]); } if (text != null) n.textContent = text; return n; };
 
   // ---- colored tabs: one color per purpose
@@ -68,12 +96,16 @@
   }
   function markRead(no) { state.read[no] = true; save('kyb_read', state.read); setTimeout(render, 0); }
 
+  function pickToday(not) {
+    var c = []; W.forEach(function (w, i) { if (isPub(w) && i !== not) c.push(i); });
+    return c[Math.floor(Math.random() * c.length)];
+  }
   function renderToday() {
-    var now = new Date(), start = new Date(now.getFullYear(), 0, 0);
-    var day = Math.floor((now - start) / 86400000);
-    var w = W[(day + state.shift) % W.length];
+    var now = new Date();
+    if (state.today < 0) state.today = pickToday(-1);
+    var w = W[state.today];
     $('todayDate').textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日';
-    $('todayNo').textContent = w[0];
+    $('todayNo').textContent = isEu(w) ? 'ヨーロッパ編 No.' + w[0].slice(1) : '第1巻 No.' + w[0];
     $('todayWord').textContent = window.KYBQuote ? KYBQuote.data(W.indexOf(w))[0] : w[1];
     var ti = $('todayImg'), idx = W.indexOf(w); ti.alt = window.KYBQuote ? KYBQuote.data(idx)[0] : w[1];
     if (ti.dataset.i !== String(idx)) {
@@ -85,9 +117,33 @@
         });
       })(0);
     }
-    var a = $('todayLink'); a.href = url(w, 'today'); a.textContent = w[2] + ' を読む'; a.onclick = function () { markRead(w[0]); };
+    var a = $('todayLink'); a.href = url(w, 'today'); a.textContent = linkText(w); a.onclick = function () { markRead(w[0]); };
     $('todayShare').onclick = function () { openShare([W.indexOf(w)]); };
+    (function (i) {
+      var u = (LP ? '' : 'https://tokyobranding.org/kyoyo-brand-lp/') + qUrl(i).replace(/^undefined/, ''), q = window.KYBQuote ? KYBQuote.data(i) : [w[1], w[2], ''];
+      var t = '「' + q[0] + '」\n『教養としてのブランド』' + q[1] + (q[2] ? '　' + q[2] + 'P' : '') + '\n#教養としてのブランド';
+      $('tsX').href = 'https://x.com/intent/post?text=' + encodeURIComponent(t) + '&url=' + encodeURIComponent(u);
+      $('tsFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(u);
+      $('tsLine').href = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(u) + '&text=' + encodeURIComponent(t);
+      $('tsMsg').textContent = '';
+      $('tsCopy').onclick = function () {
+        var done = function () { $('tsMsg').textContent = 'コピーしました'; };
+        try { navigator.clipboard.writeText(t + '\n' + u).then(done, function () { $('tsMsg').textContent = u; }); } catch (e) { $('tsMsg').textContent = u; }
+      };
+      var nb = $('tsNative'); nb.hidden = !(touch && navigator.share);
+      nb.onclick = function () { navigator.share({ title: '教養としてのブランド', text: t, url: u }).catch(function () {}); };
+    })(W.indexOf(w));
     var tt = $('todayTabs'); tt.textContent = ''; tt.appendChild(tabRow(w[0]));
+  }
+  function renderVols() {
+    var box = $('vols'); if (!box) return; box.textContent = '';
+    [['1', '第1巻（23章）'], ['eu', 'ヨーロッパ編（21章）']].forEach(function (v) {
+      var on = state.vol === v[0];
+      var b = el('button', { type: 'button', 'aria-pressed': on ? 'true' : 'false', style: 'min-height: 44px; padding: 0 20px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #6B4F2A; color: #FFFFFF; border: 1px solid #6B4F2A;' : 'background: transparent; color: #3A332B; border: 1px solid #8A7A63;') }, v[1]);
+      b.onclick = function () { state.vol = v[0]; save('kyb_vol', v[0]); render(); };
+      box.appendChild(b);
+    });
+    $('wordsHead').textContent = state.vol === 'eu' ? 'ヨーロッパ編の21の言葉から' : '本の23の言葉から';
   }
   function renderScenes() {
     var box = $('scenes'); box.textContent = '';
@@ -117,22 +173,23 @@
   function renderCards() {
     var box = $('cards'); box.textContent = '';
     W.forEach(function (w, i) {
+      if ((state.vol === 'eu') !== isEu(w)) return;
       if (state.scene !== 'all' && w[4].indexOf(state.scene) < 0) return;
       var pin = pinOf(w[0]), pinned = !!pin;
       var card = el('div', { 'class': 'card reveal', style: 'position: relative; background: #FFFFFF; border: 1px solid ' + (pinned ? TAB[pin.c].color : '#D8CFC2') + '; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px; min-height: 200px; box-sizing: border-box; text-align: center;' });
       var fig = el('div', { 'class': 'wimg', style: 'position: relative; margin: -22px -22px 0; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 11px 11px 0 0; background: #E3DACD;' });
-      fig.appendChild(el('img', { src: 'assets/words/w' + w[0] + '.jpg', alt: CR[i][2], loading: 'lazy', style: 'display: block; width: 100%; height: 100%; object-fit: cover;' }));
+      fig.appendChild(el('img', { src: 'assets/words/' + (isEu(w) ? 'e' + w[0].slice(1) : 'w' + w[0]) + '.jpg', alt: CR[i][2], loading: 'lazy', style: 'display: block; width: 100%; height: 100%; object-fit: cover;' }));
       fig.appendChild(el('span', { style: 'position: absolute; right: 0; bottom: 0; padding: 2px 8px; background: rgba(0,0,0,0.55); color: #FFFFFF; font-size: 10px; line-height: 1.5;' }, 'Photo: ' + CR[i][0] + ' / ' + CR[i][1] + ' / Wikimedia Commons'));
       card.appendChild(fig);
       if (pinned) card.appendChild(el('span', { 'class': 'card-flag', style: 'background:' + TAB[pin.c].color, title: TAB[pin.c].label }));
       var row = el('div', { style: 'display: flex; justify-content: space-between; align-items: center; gap: 12px;' });
-      row.appendChild(el('span', { style: 'font-size: 13px; letter-spacing: 0.1em; color: #5A5148;' }, 'No.' + w[0] + (state.read[w[0]] ? '　読んだ' : '')));
+      row.appendChild(el('span', { style: 'font-size: 13px; letter-spacing: 0.1em; color: #5A5148;' }, (isEu(w) ? 'ヨーロッパ編 No.' + w[0].slice(1) : 'No.' + w[0]) + (state.read[w[0]] ? '　読んだ' : '')));
       if (pinned) row.appendChild(el('span', { style: 'font-size: 12px; font-weight: 700; color: #3A332B;' }, '付箋：' + TAB[pin.c].label));
       card.appendChild(row);
       var qi = el('img', { 'class': 'card-q', src: 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', alt: window.KYBQuote ? KYBQuote.data(i)[0] : w[1], width: '1080', height: '1170', 'data-i': String(i), style: 'display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1170; border-radius: 8px; background: #F4F4F4; border: 1px solid #E3DACD; box-sizing: border-box;' });
       if (qCache[i]) qi.src = qCache[i]; else qObs(qi);
       card.appendChild(qi);
-      var a = el('a', { href: url(w, 'words'), target: '_blank', rel: 'noopener', style: 'font-size: 13px; padding: 8px 0;' }, w[2]);
+      var a = el('a', { href: url(w, 'words'), target: '_blank', rel: 'noopener', style: 'font-size: 13px; padding: 8px 0;' }, isPub(w) ? w[2] : w[2] + '（' + pubLabel(w) + '）');
       a.onclick = function () { markRead(w[0]); };
       card.appendChild(a);
       card.appendChild(tabRow(w[0]));
@@ -145,7 +202,9 @@
   function renderPins() {
     var pinned = W.filter(function (w) { return state.pins[w[0]]; }).sort(function (a, b) { return pinOrder(a[0]) - pinOrder(b[0]); });
     $('pinCount').textContent = pinned.length;
-    $('readCount').textContent = Object.keys(state.read).length;
+    var vw = W.filter(function (w) { return (state.vol === 'eu') === isEu(w); });
+    $('readCount').textContent = vw.filter(function (w) { return state.read[w[0]]; }).length;
+    $('volTotal').textContent = vw.length;
     $('noPins').hidden = pinned.length > 0; $('sharePinned').hidden = pinned.length === 0; $('sharePinned').style.display = pinned.length ? 'inline-flex' : 'none';
     renderSummary(pinned);
     renderSidePins(pinned);
@@ -182,7 +241,7 @@
         f.appendChild(el('blockquote', { style: 'margin: 0; font-family: \'Noto Serif JP\', serif; font-size: 15px; line-height: 1.8; color: #141414;' }, '「' + w[1] + '」'));
         var cap = el('figcaption', { style: 'margin: 8px 0 0; font-size: 12px; color: #5A5148; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center;' });
         cap.appendChild(document.createTextNode('No.' + w[0]));
-        var lk = el('a', { href: url(w, 'summary'), target: '_blank', rel: 'noopener', style: 'color: #6B4F2A;' }, w[2] + ' を読む');
+        var lk = el('a', { href: url(w, 'summary'), target: '_blank', rel: 'noopener', style: 'color: #6B4F2A;' }, linkText(w));
         lk.onclick = function () { markRead(w[0]); };
         cap.appendChild(lk);
         if (state.read[w[0]]) cap.appendChild(el('span', { style: 'font-size: 11px; color: #5E8A1E;' }, '読んだ'));
@@ -242,7 +301,7 @@
   if (window.KYBQuote) KYBQuote.setCover('assets/front.jpg');
   var touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  function qUrl(i) { var k = window.KYBQuote ? KYBQuote.variant(i) : 0; return LP + 'q/' + String(i + 1).padStart(2, '0') + (k ? '-' + (k + 1) : '') + '/'; }
+  function qUrl(i) { if (i >= N1) return LP + 'q/e' + String(i - N1 + 1).padStart(2, '0') + '/'; var k = window.KYBQuote ? KYBQuote.variant(i) : 0; return LP + 'q/' + String(i + 1).padStart(2, '0') + (k ? '-' + (k + 1) : '') + '/'; }
   function shareText(idxs) {
     var note = function (i) { return W[i] ? '\n▼noteで読む\n' + url(W[i], 'share') : ''; };
     if (idxs.length === 1) { var q = KYBQuote.data(idxs[0]); return '「' + q[0] + '」\n『教養としてのブランド』' + q[1] + '　' + q[2] + 'P' + note(idxs[0]) + '\n#教養としてのブランド\n' + qUrl(idxs[0]); }
@@ -338,8 +397,8 @@
     var sc = box.parentNode; if (sc && sidePinsReady) sc.scrollTop = sc.scrollHeight;
     sidePinsReady = true;
   }
-  function render() { renderToday(); renderScenes(); renderCards(); renderPins(); }
-  $('nextWord').onclick = function () { state.shift++; var b = $('todayBox'); b.className = state.shift % 2 ? 'fadeB' : 'fadeA'; renderToday(); };
+  function render() { renderToday(); renderVols(); renderScenes(); renderCards(); renderPins(); }
+  $('nextWord').onclick = function () { state.shift++; state.today = pickToday(state.today); var b = $('todayBox'); b.className = state.shift % 2 ? 'fadeB' : 'fadeA'; renderToday(); };
   render();
 
   var sumT = null; function sumLater() { clearTimeout(sumT); sumT = setTimeout(function () { renderSummary(); }, 400); }
